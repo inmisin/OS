@@ -1,26 +1,10 @@
-#define VGA_ADDR (char *)0xB8000 // vga vram başlangıç adresi
-
-void print(char* value, char* screen)
-{
-    for(int i=0; i <= 128; i+=2)
-    {
-        if(value[i/2] == '\0')
-            break;
-        
-        screen[i] = value[i/2];
-        screen[i+1] = 0x0F;
-    }
-}
-
+#include "func/framebuffer.h"
 
 void main()
 {
-    char *vga = VGA_ADDR;
-    print("OMER", vga);
-
+    clean_screen();
+    print_string("OMER\n");
+    print_string("OS\n");
     while(1);
 }
-
-
-
 

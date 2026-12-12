@@ -11,7 +11,7 @@ AS      := nasm
 LD      := ld
 QEMU    := qemu-system-i386
 
-CFLAGS  := -m16 -ffreestanding -fno-pie -fno-stack-protector -nostdlib -Wall
+CFLAGS  := -m32 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -nostdlib -Wall
 LDFLAGS := -m elf_i386 -T os.lds --oformat binary
 
 # kernel/ altındaki bütün .c dosyaları otomatik bulunur (kernel/func/ dahil)

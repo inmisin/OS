@@ -1,4 +1,4 @@
-bits 16
+bits 32
 section .text
 global _start
 extern main
