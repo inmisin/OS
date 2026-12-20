@@ -19,7 +19,7 @@ C_SRC   := $(shell find kernel -name "*.c")
 C_OBJ   := $(patsubst %.c,$(BUILD)/%.o,$(C_SRC))
 
 # bootloader kaç sektör okuyorsa (boot/bootloader.asm içindeki "mov al, N") ona eşitle
-KERNEL_SECTORS := 2
+KERNEL_SECTORS := 3
 
 .PHONY: all run debug clean
 
@@ -41,12 +41,16 @@ $(BUILD)/disk.img: $(BUILD)/bootloader.bin $(BUILD)/kernel.bin
 $(BUILD)/bootloader.bin: boot/bootloader.asm | $(BUILD)
 	$(AS) -f bin $< -o $@
 
-# entry.o mutlaka ilk sırada: 0x500 adresindeki ilk kod _start olmalı
-$(BUILD)/kernel.bin: $(BUILD)/entry.o $(C_OBJ) os.lds
-	$(LD) $(LDFLAGS) $(BUILD)/entry.o $(C_OBJ) -o $@
+
+$(BUILD)/kernel.bin: $(BUILD)/entry.o $(BUILD)/interrupts.o $(C_OBJ) os.lds
+	$(LD) $(LDFLAGS) $(BUILD)/entry.o $(BUILD)/interrupts.o $(C_OBJ) -o $@
 
 $(BUILD)/entry.o: kernel/entry.asm | $(BUILD)
 	$(AS) -f elf32 $< -o $@
+
+$(BUILD)/interrupts.o: kernel/interrupts.asm | $(BUILD)
+	$(AS) -f elf32 $< -o $@
+
 
 # kernel/x.c → build/kernel/x.o (alt klasörler de korunur)
 $(BUILD)/%.o: %.c

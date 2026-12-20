@@ -3,7 +3,7 @@
 ---
 
 <a name="türkçe"></a>
-# 📈 Geliştirme Günlüğü ve Öğrenme Eğrisi
+# 📈 Geliştirme Günlüğü
 
 Bu belge, sıfırdan işletim sistemi geliştirme sürecinde aşılan teknik kilometre taşlarını ve karşılaşılan temel sorunların nasıl çözüldüğünü listeler.
 

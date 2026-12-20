@@ -23,6 +23,15 @@ void print_string(char* value)
     }
 }
 
+void print_char(char value)
+{
+    unsigned short chr = (0x0F << 8) | value;
+    screen[cursor_pos] = chr;
+    cursor_pos++;
+}
+
+
+
 void clean_screen()
 {
     unsigned short *vga = VGA_ADDR;

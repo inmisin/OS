@@ -17,7 +17,7 @@ boot:
     ; C Çekirdeğini diskten 0x500 adresine oku
     mov bx, 0x500
     mov ah, 0x02
-    mov al, 2               ; 2 sektör oku
+    mov al, 3               ; sektör oku
     mov ch, 0
     mov cl, 2
     mov dh, 0
@@ -30,10 +30,10 @@ boot:
     lgdt [gdt_descriptor]
 
     mov eax, cr0
-    or eax, 0x1             ; CR0'ın PE bitini 1 yap
+    or eax, 0x1             
     mov cr0, eax
 
-    jmp 0x08:init_32bit     ; Uzak Zıplama (Far Jump)
+    jmp 0x08:init_32bit     
 
 disk_error:
     cli
