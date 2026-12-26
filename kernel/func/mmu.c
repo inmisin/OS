@@ -1,0 +1,61 @@
+#define TOTAL_PAGES 1024
+
+unsigned char memory_bitmap[TOTAL_PAGES / 8];
+unsigned int page_directory[1024] __attribute__((aligned(4096)));
+
+
+void mmu_init()
+{
+    page_directory[0] = 0x00000000 | 0x3; // 0x3 = 1 (Present) + 2 (Read/Write)
+}
+
+
+void load_page_directory(unsigned int* directory) {
+    // doğrudan asm yazmak yerine bu daha basit
+    asm volatile("mov %0, %%cr3" : : "r"(directory) : "memory");
+}
+
+void enable_paging() {
+    unsigned int cr0;
+    // CR0'ın mevcut değerini okuma
+    asm volatile("mov %%cr0, %0" : "=r"(cr0));
+    // 31. biti 1 yapıyoruz
+    cr0 |= 0x80000000;
+    // Güncellenmiş değeri tekrar CR0'a yazma
+    asm volatile("mov %0, %%cr0" : : "r"(cr0));
+}
+
+
+
+void pmm_alloc_page(unsigned int index)
+{
+    // hangi byte içinde olduğunu buluyoruz
+    unsigned int byte_id = index / 8;
+    // ardından o byte içinde kaçıncı bit olduğunu buluyoruz
+    unsigned int bit_id = index % 8;
+    // burada biti değiştiriyoruz
+    memory_bitmap[byte_id] |= (1 << bit_id);
+}
+
+int pmm_find_first_free()
+{
+    // Tüm bitmap baytlarını gez
+    for (unsigned int i = 0; i < TOTAL_PAGES / 8; i++)
+    {
+        // Eğer bu bayttaki tüm bitler 1 değilse içinde boşluk var demektir
+        if (memory_bitmap[i] != 0xFF) 
+        {
+            // O baytın içindeki 8 biti tek tek kontrol et
+            for (unsigned int j = 0; j < 8; j++)
+            {
+                if (!(memory_bitmap[i] & (1 << j)))
+                {
+                    // page indexlerini döndür
+                    return (i * 8) + j; 
+                }
+            }
+        }
+    }
+    // Bellek tamamen dolu
+    return -1; 
+}

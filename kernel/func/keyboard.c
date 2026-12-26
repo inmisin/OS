@@ -19,6 +19,7 @@ void keyboard_inputs(unsigned char scancode)
 
     if(key != 0)
     {
+        
         print_char(key);
     }
 }

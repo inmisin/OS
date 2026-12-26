@@ -5,4 +5,6 @@ SECTIONS
     .text : { build/entry.o(.text) *(.text) *(.rodata*) }
     .data : { *(.data) }
     .bss  : { *(.bss) }
+
+    end = .;
 }
