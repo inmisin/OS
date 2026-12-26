@@ -5,8 +5,9 @@
 
 void main()
 { 
-    idt_init();
     mmu_init();
+    idt_init();
+    
     clean_screen();
     print_string("HELLO\n");
     print_string("OS\n");

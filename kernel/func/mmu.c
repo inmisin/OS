@@ -1,13 +1,12 @@
 #define TOTAL_PAGES 1024
 
 unsigned char memory_bitmap[TOTAL_PAGES / 8];
+
+
 unsigned int page_directory[1024] __attribute__((aligned(4096)));
+unsigned int first_page_table[1024] __attribute__((aligned(4096)));
 
 
-void mmu_init()
-{
-    page_directory[0] = 0x00000000 | 0x3; // 0x3 = 1 (Present) + 2 (Read/Write)
-}
 
 
 void load_page_directory(unsigned int* directory) {
@@ -23,6 +22,23 @@ void enable_paging() {
     cr0 |= 0x80000000;
     // Güncellenmiş değeri tekrar CR0'a yazma
     asm volatile("mov %0, %%cr0" : : "r"(cr0));
+}
+
+
+void mmu_init()
+{
+    for (unsigned int i = 0; i < 1024; i++) {
+        first_page_table[i] = (i * 0x1000) | 3;
+    }
+    
+    page_directory[0] = ((unsigned int)first_page_table) | 3;
+
+    for (unsigned int i = 1; i < 1024; i++) {
+        page_directory[i] = 0x00000002; // Present değil Read/Write
+    }
+
+    load_page_directory(page_directory);
+    enable_paging();
 }
 
 

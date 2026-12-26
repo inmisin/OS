@@ -19,7 +19,7 @@ C_SRC   := $(shell find kernel -name "*.c")
 C_OBJ   := $(patsubst %.c,$(BUILD)/%.o,$(C_SRC))
 
 # bootloader kaç sektör okuyorsa (boot/bootloader.asm içindeki "mov al, N") ona eşitle
-KERNEL_SECTORS := 3
+KERNEL_SECTORS := 4
 
 .PHONY: all run debug clean
 
