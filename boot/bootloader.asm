@@ -17,7 +17,7 @@ boot:
     ; C Çekirdeğini diskten 0x500 adresine oku
     mov bx, 0x500
     mov ah, 0x02
-    mov al, 4               ; sektör oku
+    mov al, 5               ; sektör oku
     mov ch, 0
     mov cl, 2
     mov dh, 0
